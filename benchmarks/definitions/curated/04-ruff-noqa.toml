@@ -90,6 +90,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'scout/regex',
 ]
 
 [[bench]]
@@ -119,6 +120,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'scout/regex',
 ]
 
 [[bench]]
@@ -141,4 +143,5 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'scout/regex',
 ]

@@ -11,9 +11,9 @@ I went through each of its rules and extracted a total of 96 regular
 expressions, as of [commit `be8c26e8`][be8c26e8]. These 96 regexes make up the
 `single` and `multi` benchmarks below, with `single` corresponding to joining
 all of patterns into one big alternation and `multi` corresponding to treating
-each pattern as its own regex. In the latter case, only the `rust/regex` and
-`hyperscan` engines are measured, since they are the only ones to support
-multi-regex matching.
+each pattern as its own regex. In the latter case, only engines with
+multi-pattern support are measured: `hyperscan`, `rust/regex` and
+`scout/regex`.
 
 This is a particularly brutal benchmark. Most regex engines can't deal with it
 at all, and will either reject it at compilation time for being too big or
@@ -63,6 +63,7 @@ engines = [
   'pcre2/jit',
   'rust/regex',
   'rust/regexold',
+  'scout/regex',
 ]
 analysis = '''
 * `d/.*/std-regex` is omitted becasue it times out.
@@ -93,12 +94,13 @@ count = [
 engines = [
   'hyperscan',
   'rust/regex',
+  'scout/regex',
 ]
 analysis = '''
-Only `hyperscan` and `rust/regex` are included because they are the only
-regex engines to support multi-pattern regexes. (Note that the `regex` crate
-API does not support this. You need to drop down to the `meta::Regex` API in
-the `regex-automata` crate.)
+Only engines with multi-pattern support are included here: `hyperscan`,
+`rust/regex` and `scout/regex`. (Note that the `regex` crate API does not
+support this. You need to drop down to the `meta::Regex` API in the
+`regex-automata` crate.)
 '''
 
 [[bench]]
@@ -112,6 +114,7 @@ engines = [
   'pcre2/jit',
   'rust/regex',
   'rust/regexold',
+  'scout/regex',
 ]
 analysis = '''
 We only include the engines that are measured in the `single` benchmark.
@@ -126,6 +129,7 @@ count = 1
 engines = [
   'hyperscan',
   'rust/regex',
+  'scout/regex',
 ]
 analysis = '''
 We only include the engines that are measured in the `multi` benchmark.

@@ -345,6 +345,29 @@
     bin = "dotnet"
     args = ["clean", "-c", "Release"]
 
+# Scout's byte-oriented regex engine.
+#
+# URL: https://github.com/willibrandon/scout
+[[engine]]
+  name = "scout/regex"
+  cwd = "../engines/scout"
+  [engine.version]
+    bin = "dotnet"
+    args = ["bin/Release/net10.0/Scout.RebarRunner.dll", "--version"]
+  [engine.run]
+    bin = "dotnet"
+    args = ["bin/Release/net10.0/Scout.RebarRunner.dll"]
+  [[engine.dependency]]
+    bin = "dotnet"
+    args = ["--list-sdks"]
+    regex = '(?m)^10\.'
+  [[engine.build]]
+    bin = "dotnet"
+    args = ["build", "Scout.RebarRunner.csproj", "-c", "Release", "/p:NoWarn="]
+  [[engine.clean]]
+    bin = "dotnet"
+    args = ["clean", "Scout.RebarRunner.csproj", "-c", "Release"]
+
 # Perl's regex engine.
 #
 # URL: https://perldoc.perl.org/perlre

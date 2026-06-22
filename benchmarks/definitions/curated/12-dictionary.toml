@@ -122,6 +122,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'scout/regex',
 ]
 analysis = '''
 `dotnet/nobacktrack` is omitted because the regex is too large.
@@ -140,11 +141,12 @@ count = 1
 engines = [
   'hyperscan',
   'rust/regex',
+  'scout/regex',
 ]
 analysis = '''
-Only `hyperscan` and `rust/regex` are included because they are the only regex
-engines to support multi-pattern regexes. (Note that the `regex` crate API
-does not support this. You need to drop down to the `meta::Regex` API in the
+Only engines with multi-pattern support are included here: `hyperscan`,
+`rust/regex` and `scout/regex`. (Note that the `regex` crate API does not
+support this. You need to drop down to the `meta::Regex` API in the
 `regex-automata` crate.)
 '''
 
@@ -165,6 +167,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'scout/regex',
 ]
 analysis = '''
 `d/.*/std-regex` is excluded because it caches regex compilation.
@@ -193,10 +196,11 @@ count = 1
 engines = [
   'hyperscan',
   'rust/regex',
+  'scout/regex',
 ]
 analysis = '''
-Only `hyperscan` and `rust/regex` are included because they are the only regex
-engines to support multi-pattern regexes. (Note that the `regex` crate API
-does not support this. You need to drop down to the `meta::Regex` API in the
+Only engines with multi-pattern support are included here: `hyperscan`,
+`rust/regex` and `scout/regex`. (Note that the `regex` crate API does not
+support this. You need to drop down to the `meta::Regex` API in the
 `regex-automata` crate.)
 '''
